@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.env/
+.venv/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Spark
+spark-warehouse/
+
+# Hadoop
+metastore_db/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models
+ai_models/
+
+# Streamlit cache
+.streamlit/
+
+# Data
+data/
+checkpoints/
+
+# HDFS outputs if stored locally
+bronze/
+silver/
+gold/

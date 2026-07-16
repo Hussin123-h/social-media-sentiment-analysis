@@ -1,0 +1,13 @@
+pyspark
+kafka-python
+transformers
+torch
+streamlit
+psycopg2-binary
+python-dotenv
+requests
+pandas==1.1.5
+pyarrow==6.0.1
+keybert
+tenacity
+sqlalchemy

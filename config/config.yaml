@@ -1,0 +1,47 @@
+# ============================================================================
+# Social Media Sentiment Analysis — Central Configuration
+# ============================================================================
+# All values here can be overridden by environment variables.
+# Environment variable names follow the pattern: SECTION_KEY (uppercased).
+# Example: kafka.bootstrap_servers -> KAFKA_BOOTSTRAP_SERVERS
+# ============================================================================
+
+kafka:
+  bootstrap_servers: "kafka1:19092,kafka2:19093,kafka3:19094"
+  topic: "tesla_raw"
+  starting_offsets: "latest"
+  max_offsets_per_trigger: 500
+  fail_on_data_loss: false
+
+spark:
+  app_name: "SocialMediaSentimentAnalysis"
+  master: "spark://spark-master:7077"
+  log_level: "WARN"
+  checkpoint_path: "/data/social_media_sentiment/checkpoints/streaming"
+  shuffle_partitions: 4
+  streaming_trigger_interval: "30 seconds"
+
+hdfs:
+  silver_base_path: "/data/social_media_sentiment/silver"
+  gold_base_path: "/data/social_media_sentiment/gold"
+
+postgresql:
+  host: "cluster_util_db"
+  port: 5432
+  database: "sentiment_db"
+  username: "sentiment"
+  password: "sentiment"
+  pool_size: 5
+  max_overflow: 10
+
+ai:
+  sentiment_model: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+  keyword_method: "keybert"
+  keyword_top_n: 5
+  max_token_length: 512
+
+processing:
+  brand: "Tesla"
+  max_content_length: 5000
+  batch_retry_attempts: 3
+  batch_retry_delay_seconds: 2

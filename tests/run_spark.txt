@@ -1,0 +1,10 @@
+spark-submit \
+--conf spark.pyspark.python=python3 \
+--conf spark.pyspark.driver.python=python3 \
+--conf spark.executorEnv.PYTHONPATH=/home/itversity/.local/lib/python3.6/site-packages \
+--conf spark.executorEnv.HF_HOME=/tmp/huggingface_cache \
+--conf spark.executorEnv.TRANSFORMERS_CACHE=/tmp/huggingface_cache \
+--packages org.apache.spark:spark-sql-kafka-0-10_2.11:2.4.8 \
+--py-files /project/spark/streaming/sentiment.py,/project/spark/streaming/cleaner.py,/project/spark/streaming/parser.py,/project/spark/streaming/schemas.py,/project/spark/streaming/silver_writer.py,/project/spark/streaming/postgres_writer.py \
+/project/spark/streaming/kafka_stream.py
+
